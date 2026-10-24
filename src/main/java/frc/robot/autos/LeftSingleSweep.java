@@ -25,7 +25,7 @@ public class LeftSingleSweep extends SequentialCommandGroup {
       Intakearm intakearm,
       Hanger hanger,
       Drive drive) {
-  
+
     addCommands(
         Commands.parallel(
             turret.zeroCommand(),
@@ -42,8 +42,7 @@ public class LeftSingleSweep extends SequentialCommandGroup {
         intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.5),
         superstructure.setGoal(SuperstructureState.SHOOTING).withTimeout(3),
-        superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2)
-        );
+        superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2));
   }
 
   public static Command resetOdomToPath(String pathName, Drive drive) {

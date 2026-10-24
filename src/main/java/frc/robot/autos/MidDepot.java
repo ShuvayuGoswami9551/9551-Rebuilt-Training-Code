@@ -43,8 +43,7 @@ public class MidDepot extends SequentialCommandGroup {
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2),
         intakearm.setGoalCommand(IntakearmGoal.DEPLOYED).withTimeout(0.2),
         Commands.parallel(
-            generatePath("MidDepot"),
-            superstructure.setGoal(SuperstructureState.INTAKE)),
+            generatePath("MidDepot"), superstructure.setGoal(SuperstructureState.INTAKE)),
         superstructure.setGoal(SuperstructureState.INTAKESTOP).withTimeout(0.2),
         intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2),

@@ -10,11 +10,9 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.hanger.Hanger;
 import frc.robot.subsystems.intakearm.Intakearm;
-import frc.robot.subsystems.intakearm.Intakearm.IntakearmGoal;
 import frc.robot.subsystems.shooter.hood.Hood;
 import frc.robot.subsystems.shooter.turret.Turret;
 import frc.robot.subsystems.superstructure.Superstructure;
-import frc.robot.subsystems.superstructure.Superstructure.SuperstructureState;
 import frc.robot.util.geometry.AllianceFlipUtil;
 
 public class LeftRush extends SequentialCommandGroup {
@@ -33,8 +31,7 @@ public class LeftRush extends SequentialCommandGroup {
             intakearm.zeroCommand(),
             hanger.zeroCommand()),
         resetOdomToPath("LeftRush", drive).withTimeout(0.2),
-        generatePath("LeftRush")
-        );
+        generatePath("LeftRush"));
   }
 
   public static Command resetOdomToPath(String pathName, Drive drive) {

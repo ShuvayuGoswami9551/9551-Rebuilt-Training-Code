@@ -318,9 +318,11 @@ public class RobotContainer {
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
     // autoChooser.addOption("Auto-Blue", AutoBuilder.buildAuto("Auto-Blue"));
     autoChooser.addOption(
-        "Left Single Sweep", new LeftSingleSweep(superstructure, turret, hood, intakearm, hanger, drive));
+        "Left Single Sweep",
+        new LeftSingleSweep(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
-        "Left Double Sweep", new LeftDoubleSweep(superstructure, turret, hood, intakearm, hanger, drive));
+        "Left Double Sweep",
+        new LeftDoubleSweep(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
         "Left Rush", new LeftRush(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
@@ -328,13 +330,16 @@ public class RobotContainer {
     autoChooser.addOption(
         "Mid Tower", new MidTower(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
-        "Right Single Sweep", new RightSingleSweep(superstructure, turret, hood, intakearm, hanger, drive));
+        "Right Single Sweep",
+        new RightSingleSweep(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
-        "Right Double Sweep", new RightDoubleSweep(superstructure, turret, hood, intakearm, hanger, drive));
+        "Right Double Sweep",
+        new RightDoubleSweep(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
         "Right Rush", new RightRush(superstructure, turret, hood, intakearm, hanger, drive));
     autoChooser.addOption(
-        "Double Sweep Outpost", new DoubleSweepOutpost(superstructure, turret, hood, intakearm, hanger, drive));
+        "Double Sweep Outpost",
+        new DoubleSweepOutpost(superstructure, turret, hood, intakearm, hanger, drive));
     // autoChooser.addDefaultOption(
     //     "LEFT", new LeftAuto(superstructure, turret, hood, intakearm, hanger, drive));
     // Set up SysId routines
@@ -589,10 +594,8 @@ public class RobotContainer {
     NamedCommands.registerCommand("Shooting", superstructure.setGoal(SuperstructureState.SHOOTING));
     NamedCommands.registerCommand(
         "Active Shooting", superstructure.setGoal(SuperstructureState.ACTIVESHOOTING));
-    NamedCommands.registerCommand(
-        "Deployed", intakearm.setGoalCommand(IntakearmGoal.DEPLOYED));
-    NamedCommands.registerCommand(
-            "Intake", superstructure.setGoal(SuperstructureState.INTAKE));
+    NamedCommands.registerCommand("Deployed", intakearm.setGoalCommand(IntakearmGoal.DEPLOYED));
+    NamedCommands.registerCommand("Intake", superstructure.setGoal(SuperstructureState.INTAKE));
     System.out.println("Auto Commands Regisered");
   }
 }

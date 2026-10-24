@@ -109,7 +109,7 @@ public class Superstructure extends SubsystemBase {
                 () ->
                     Commands.parallel(
                         intakearm.setGoalCommand(IntakearmGoal.STOWED),
-                        intake.setGoalCommand(IntakeGoal.STOW))),
+                        intake.setGoalCommand(IntakeGoal.INTAKE))),
             Map.entry(
                 SuperstructureState.ACTIVESHOOTING,
                 () ->

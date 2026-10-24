@@ -48,6 +48,11 @@ public class Turret extends SubsystemBase {
   public static final LoggedTunableNumber kS = new LoggedTunableNumber("turret/PID/kS");
   public static final LoggedTunableNumber kG = new LoggedTunableNumber("turret/PID/kG");
   private static final LoggedTunableNumber kFixAngle = new LoggedTunableNumber("turret/kFixAngle");
+  private static final LoggedTunableNumber kTurretMinAngle =
+      new LoggedTunableNumber("turret/kTurretMinAngle");
+  private static final LoggedTunableNumber kTurretMaxAngle =
+      new LoggedTunableNumber("turret/kTurretMinAngle");
+
   public static final LoggedTunableNumber toleranceDeg =
       new LoggedTunableNumber("turret/ToleranceDeg");
 

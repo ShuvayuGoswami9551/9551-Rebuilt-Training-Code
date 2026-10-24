@@ -12,13 +12,13 @@ import org.littletonrobotics.junction.AutoLogOutput;
 
 public class Intake extends SubsystemBase {
   private static final LoggedTunableNumber rollerIntakeVolts =
-      new LoggedTunableNumber("Intake/Roller/IntakeVolts", 10.0);
+      new LoggedTunableNumber("Intake/Roller/IntakeVolts", 12.0);
   private static final LoggedTunableNumber rollerShootVolts =
       new LoggedTunableNumber("Intake/Roller/ShootVolts", 12.0);
   private static final LoggedTunableNumber rollerOuttakeVolts =
-      new LoggedTunableNumber("Intake/Roller/OuttakeVolts", -8.0);
+      new LoggedTunableNumber("Intake/Roller/OuttakeVolts", -10.0);
   private static final LoggedTunableNumber rollerStowVolts =
-      new LoggedTunableNumber("Intake/Roller/StowVolts", 2.0);
+      new LoggedTunableNumber("Intake/Roller/StowVolts", 8.0);
 
   private final RollerSystem roller;
 

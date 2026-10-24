@@ -25,7 +25,7 @@ public class DoubleSweepOutpost extends SequentialCommandGroup {
       Intakearm intakearm,
       Hanger hanger,
       Drive drive) {
-  
+
     addCommands(
         Commands.parallel(
             turret.zeroCommand(),
@@ -39,25 +39,22 @@ public class DoubleSweepOutpost extends SequentialCommandGroup {
         Commands.parallel(
             generatePath("RightSweepOut"),
             superstructure.setGoal(SuperstructureState.INTAKESTOP).withTimeout(0.2)),
-            intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
+        intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.5),
         superstructure.setGoal(SuperstructureState.SHOOTING).withTimeout(3),
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2),
         // Next Sweep
+        Commands.parallel(generatePath("RightSweepIn")),
+        intakearm.setGoalCommand(IntakearmGoal.DEPLOYED).withTimeout(0.2),
+        superstructure.setGoal(SuperstructureState.INTAKE).withTimeout(0.2),
         Commands.parallel(
-            generatePath("RightSweepIn")),
-            intakearm.setGoalCommand(IntakearmGoal.DEPLOYED).withTimeout(0.2),
-            superstructure.setGoal(SuperstructureState.INTAKE).withTimeout(0.2),
-        Commands.parallel(
-            generatePath("RightSweepOut"),
-            superstructure.setGoal(SuperstructureState.INTAKESTOP)),
-            intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
+            generatePath("RightSweepOut"), superstructure.setGoal(SuperstructureState.INTAKESTOP)),
+        intakearm.setGoalCommand(IntakearmGoal.STOWED).withTimeout(0.2),
         generatePath("OutpostIn"),
         generatePath("OutpostOut"),
         superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.5),
         superstructure.setGoal(SuperstructureState.SHOOTING).withTimeout(3),
-        superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2)
-        );
+        superstructure.setGoal(SuperstructureState.ACTIVESHOOTING).withTimeout(0.2));
   }
 
   public static Command resetOdomToPath(String pathName, Drive drive) {
